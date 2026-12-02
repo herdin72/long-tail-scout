@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long Tail Scout: grounded Solana long-tail agent</title>
+  <meta name="description" content="An AI agent that screens new and trending Solana pools with Coingecko API data, checks mint and freeze authority on-chain, and cites every number.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 26c6 0 8-4 10-9s5-11 14-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="6" r="3" fill="currentColor"/></svg>
+        <div>
+          <h1>Long Tail Scout</h1>
+          <p class="tag">Screens the Solana long tail. Every number cites its source.</p>
+        </div>
+      </div>
+      <div id="health" class="health" aria-live="polite">checking…</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="scan" aria-selected="true">Scan pools</button>
+      <button role="tab" class="tab" data-tab="token" aria-selected="false">Check a token</button>
+      <button role="tab" class="tab" data-tab="wallet" aria-selected="false">My wallet</button>
+    </nav>
+
+    <section class="panel" data-panel="scan">
+      <p class="hint">The agent pulls trending and newest Solana pools, reads each mint account on Solana, applies the rules below and decides <b>ALERT</b>, <b>WATCH</b> or <b>AVOID</b>.</p>
+      <button id="runScan" class="primary">Run the agent now</button>
+    </section>
+    <section class="panel" data-panel="token" hidden>
+      <label for="mintInput">Solana token mint address</label>
+      <div class="row">
+        <input id="mintInput" placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" autocomplete="off" spellcheck="false">
+        <button id="runToken" class="primary">Check</button>
+      </div>
+    </section>
+    <section class="panel" data-panel="wallet" hidden>
+      <label for="walletInput">Solana wallet address (read-only, nothing is signed)</label>
+      <div class="row">
+        <input id="walletInput" placeholder="Paste a wallet address" autocomplete="off" spellcheck="false">
+        <button id="runWallet" class="primary">Scan holdings</button>
+      </div>
+      <button id="connect" class="ghost" hidden>Use my Phantom / Solflare address</button>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="summary" class="summary" hidden></section>
+    <section id="items" class="items"></section>
+
+    <details id="rulesBox" class="box">
+      <summary>Decision rules</summary>
+      <ul class="rules">
+        <li><b>AVOID</b> if any hard flag: live mint authority, live freeze authority (read on-chain), liquidity under the floor, no sells with many buys, top-10 holders above the limit, or a honeypot flag.</li>
+        <li><b>ALERT</b> only if no hard flag, momentum at or above the bar, liquidity above the alert floor, and both authorities revoked.</li>
+        <li><b>WATCH</b> otherwise. Medium flags (very new pool, FDV far above liquidity, low GT score, large developer holding, still on a bonding curve) are shown, not hidden.</li>
+        <li>Price impact uses the constant-product estimate impact = s / (R/2 + s).</li>
+        <li>Before publishing, a grounding check confirms every fact cites a recorded call. If it fails, the brief is withheld.</li>
+      </ul>
+    </details>
+
+    <details id="sourcesBox" class="box">
+      <summary>Sources for this brief</summary>
+      <ol id="sources" class="sources"></ol>
+    </details>
+  </main>
+
+  <footer class="wrap foot">
+    <p class="attr">
+      <a href="https://www.coingecko.com/en/api?utm_source=longtailscout&amp;utm_medium=referral" target="_blank" rel="noopener">Data by Coingecko API</a>
+      · On-chain data provided by <a href="https://www.geckoterminal.com?utm_source=longtailscout&amp;utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a>
+      · Mint and freeze authority read directly from Solana
+    </p>
+    <p class="muted">Research tool, not financial advice. The agent never trades and never asks for a private key.</p>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

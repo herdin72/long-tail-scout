@@ -1,0 +1,27 @@
+{
+  "name": "long-tail-scout",
+  "version": "1.0.0",
+  "description": "Grounded AI agent that screens Solana long-tail pools with Coingecko API data and on-chain mint checks.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "scan": "node src/cli.js scan",
+    "token": "node src/cli.js token",
+    "wallet": "node src/cli.js wallet",
+    "watch": "node src/cli.js watch",
+    "test": "node --test test/*.test.js",
+    "build:static": "node scripts/build-static.js",
+    "test:ui": "node test/browser-test.mjs",
+    "devnet:keypair": "node scripts/devnet-keypair.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
