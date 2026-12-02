@@ -55,8 +55,8 @@ class SolanaRpc {
   async getMints(mints) {
     const out = new Map();
     const list = [...new Set(mints.filter(isAddress))];
-    for (let i = 0; i < list.length; i += 100) {
-      const chunk = list.slice(i, i + 100);
+    for (let i = 0; i < list.length; i += 10) { // some public RPCs cap getMultipleAccounts at 10
+      const chunk = list.slice(i, i + 10);
       const { result, cite } = await this.call('getMultipleAccounts', [chunk, { encoding: 'jsonParsed', commitment: 'confirmed' }]);
       (result?.value || []).forEach((acc, j) => {
         out.set(chunk[j], parseMint(acc, cite));
